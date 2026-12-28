@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-storm-and-insurance-claim-scope-studio bundled OHQS v1.13.0 data, §3.5 safety, DOM safety, and link hygiene."""
+"""Validate ohqs-storm-and-insurance-claim-scope-studio bundled OHQS v1.14.0 data, §3.5 safety, DOM safety, and link hygiene."""
 
 from __future__ import annotations
 
@@ -13,14 +13,10 @@ SITE = ROOT / "site"
 EXCLUDED_STATES = {"UT", "NJ", "CT", "RI", "ID"}
 EXCLUDED_OVERLAY_CITIES: set[tuple[str, str]] = set()
 EXCLUDED_PACKS = {
-    "adu.installation",
-    "concrete_leveling.repair",
-    "epoxy_garage_floor.installation",
-    "french_drain.installation",
-    "gutter_guard.installation",
-    "metal_roofing.installation",
-    "spray_foam_insulation.installation",
-    "water_softener.installation",
+    "retaining_wall.installation",
+    "sprinkler_system.installation",
+    "sprinkler_system.repair",
+    "stucco.repair",
 }
 REQUIRED_LINKS = [
     "https://instabids.ai/us/disaster-recovery-contractor-bid-and-permit-checklist",
@@ -55,12 +51,12 @@ def main() -> None:
 
     trades = bundle["trades"]
     overlays = bundle["overlays"]
-    assert len(trades) == 75, f"Expected 75 trades, got {len(trades)}"
+    assert len(trades) == 83, f"Expected 83 trades, got {len(trades)}"
     trade_ids = {t["pack_id"] for t in trades}
     assert not (trade_ids & EXCLUDED_PACKS), f"Excluded staged pack leaked: {trade_ids & EXCLUDED_PACKS}"
 
     five_mod = [t for t in trades if t["has_five_module"]]
-    assert len(five_mod) == 73
+    assert len(five_mod) == 81
     for t in five_mod:
         assert len(t["scope_items"]) > 0, f"Empty scope_items on {t['pack_id']}"
         assert len(t["exclusions"]) > 0, f"Empty exclusions on {t['pack_id']}"
@@ -77,11 +73,7 @@ def main() -> None:
     assert not (cities & EXCLUDED_OVERLAY_CITIES), f"Held/in_audit city leaked: {cities & EXCLUDED_OVERLAY_CITIES}"
 
     trade_ids_v13 = {t["pack_id"] for t in trades}
-    staged_w21_22 = {
-        "adu.installation", "concrete_leveling.repair", "epoxy_garage_floor.installation",
-        "french_drain.installation", "gutter_guard.installation", "metal_roofing.installation",
-        "spray_foam_insulation.installation", "water_softener.installation",
-    }
+    staged_w21_22 = {"retaining_wall.installation", "sprinkler_system.installation", "sprinkler_system.repair", "stucco.repair"}
     assert not (trade_ids_v13 & staged_w21_22), f"Staged Wave 21-22 pack leaked: {trade_ids_v13 & staged_w21_22}"
     ov_ids = {o["overlay_id"] for o in overlays}
     assert "az-phoenix__work-exempt-from-permit-building-and-electrical" in ov_ids, "Expected Phoenix AZ overlay live"
@@ -135,7 +127,7 @@ def main() -> None:
             assert 'rel="nofollow noopener noreferrer"' in tag, f"Missing rel on instabids.ai link: {tag}"
 
     print(
-        f"STORM_STUDIO_OK trades={len(trades)} five_module=73 scope_items={total_scope} "
+        f"STORM_STUDIO_OK trades={len(trades)} five_module=81 scope_items={total_scope} "
         f"exclusions={total_excl} overlays={len(overlays)} jurisdictions={len(states)} cities={len(cities)} "
         f"p0_safety=true zero_fetch=true zero_innerHTML=true"
     )
