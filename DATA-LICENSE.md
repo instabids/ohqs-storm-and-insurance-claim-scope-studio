@@ -2,10 +2,10 @@
 
 Software, HTML, CSS, JavaScript, and tooling in this repository are licensed under the [MIT License](LICENSE).
 
-Bundled Open Home Quote Standard (**OHQS v1.15.0**) trade scope packs (87 published forms / 351 questions, 85 live 5-module trade packs with OHQS `STANDARD.md §3.5` physical-safety-hardened photo guidance) and 77 published flagship municipal permit overlays across 45 U.S. states + Washington, D.C. (63 cities) in `site/storm-data.js` are licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**, © InstaBids Labs, Inc.
+Bundled Open Home Quote Standard (**OHQS v1.16.0**) trade scope packs (91 published forms / 367 questions, 89 live 5-module trade packs with OHQS `STANDARD.md §3.5` physical-safety-hardened photo guidance) and 77 published flagship municipal permit overlays across 45 U.S. states + Washington, D.C. (63 cities) in `site/storm-data.js` are licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**, © InstaBids Labs, Inc.
 
 Official municipal ordinance citations and verbatim public-record excerpts belong to their respective local building departments and are provided strictly for informational reference alongside each overlay's verbatim disclaimer.
 
 Canonical attribution:
 
-> Open Home Quote Standard (OHQS) v1.15.0, InstaBids Labs, Inc. (https://instabids.ai), licensed under CC BY 4.0.
+> Open Home Quote Standard (OHQS) v1.16.0, InstaBids Labs, Inc. (https://instabids.ai), licensed under CC BY 4.0.
