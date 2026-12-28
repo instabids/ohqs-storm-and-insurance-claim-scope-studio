@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-storm-and-insurance-claim-scope-studio bundled OHQS v1.11.2 data, §3.5 safety, DOM safety, and link hygiene."""
+"""Validate ohqs-storm-and-insurance-claim-scope-studio bundled OHQS v1.13.0 data, §3.5 safety, DOM safety, and link hygiene."""
 
 from __future__ import annotations
 
@@ -11,15 +11,16 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 
 EXCLUDED_STATES = {"UT", "NJ", "CT", "RI", "ID"}
-EXCLUDED_OVERLAY_CITIES = {
-    ("Phoenix", "AZ"),
-    ("Tampa", "FL"),
-}
+EXCLUDED_OVERLAY_CITIES: set[tuple[str, str]] = set()
 EXCLUDED_PACKS = {
-    "air_duct_cleaning.maintenance",
-    "drain_cleaning.maintenance",
-    "sewer_line.replacement",
-    "standby_generator.installation",
+    "adu.installation",
+    "concrete_leveling.repair",
+    "epoxy_garage_floor.installation",
+    "french_drain.installation",
+    "gutter_guard.installation",
+    "metal_roofing.installation",
+    "spray_foam_insulation.installation",
+    "water_softener.installation",
 }
 REQUIRED_LINKS = [
     "https://instabids.ai/us/disaster-recovery-contractor-bid-and-permit-checklist",
@@ -54,27 +55,42 @@ def main() -> None:
 
     trades = bundle["trades"]
     overlays = bundle["overlays"]
-    assert len(trades) == 59, f"Expected 59 trades, got {len(trades)}"
+    assert len(trades) == 75, f"Expected 75 trades, got {len(trades)}"
     trade_ids = {t["pack_id"] for t in trades}
-    assert not (trade_ids & EXCLUDED_PACKS), f"Excluded Wave 17 pack leaked: {trade_ids & EXCLUDED_PACKS}"
+    assert not (trade_ids & EXCLUDED_PACKS), f"Excluded staged pack leaked: {trade_ids & EXCLUDED_PACKS}"
 
     five_mod = [t for t in trades if t["has_five_module"]]
-    assert len(five_mod) == 57
+    assert len(five_mod) == 73
     for t in five_mod:
         assert len(t["scope_items"]) > 0, f"Empty scope_items on {t['pack_id']}"
         assert len(t["exclusions"]) > 0, f"Empty exclusions on {t['pack_id']}"
     total_scope = sum(len(t["scope_items"]) for t in five_mod)
     total_excl = sum(len(t["exclusions"]) for t in five_mod)
     assert total_scope >= 250 and total_excl >= 170
-    assert len(overlays) == 75, f"Expected 75 overlays, got {len(overlays)}"
+    assert len(overlays) == 77, f"Expected 77 overlays, got {len(overlays)}"
 
     states = {o["state"] for o in overlays}
     cities = {(o["city"], o["state"]) for o in overlays}
     assert len(states) == 46 and "DC" in states
-    assert len(cities) == 61
+    assert len(cities) == 63
     assert not (states & EXCLUDED_STATES), f"Held state leaked: {states & EXCLUDED_STATES}"
     assert not (cities & EXCLUDED_OVERLAY_CITIES), f"Held/in_audit city leaked: {cities & EXCLUDED_OVERLAY_CITIES}"
 
+    trade_ids_v13 = {t["pack_id"] for t in trades}
+    staged_w21_22 = {
+        "adu.installation", "concrete_leveling.repair", "epoxy_garage_floor.installation",
+        "french_drain.installation", "gutter_guard.installation", "metal_roofing.installation",
+        "spray_foam_insulation.installation", "water_softener.installation",
+    }
+    assert not (trade_ids_v13 & staged_w21_22), f"Staged Wave 21-22 pack leaked: {trade_ids_v13 & staged_w21_22}"
+    ov_ids = {o["overlay_id"] for o in overlays}
+    assert "az-phoenix__work-exempt-from-permit-building-and-electrical" in ov_ids, "Expected Phoenix AZ overlay live"
+    assert "fl-tampa__work-exempt-and-express-permits" in ov_ids, "Expected Tampa FL overlay live"
+    for req_pid in ("pool_service.maintenance", "swimming_pool.repair", "pool_leak_detection.repair", "pool_equipment.replacement"):
+        assert req_pid in trade_ids_v13, f"Missing Wave 20 pack {req_pid}"
+    for tr in trades:
+        assert tr.get("complexity_tier") in {"light", "standard", "heavy"}, f"Bad complexity_tier on {tr['pack_id']}"
+        assert tr.get("permit_relevance") in {"none", "conditional", "typical"}, f"Bad permit_relevance on {tr['pack_id']}"
     for o in overlays:
         assert "not legal advice" in o["public_disclaimer"]
         assert "InstaBids does not check, verify, or require contractor licenses or insurance." in o["public_disclaimer"]
@@ -109,6 +125,8 @@ def main() -> None:
         ):
             assert not re.search(banned, text, flags=re.I), f"Banned wording {banned} in {label}"
 
+    assert "Send to Any Contractor" in html, "Missing Send to Any Contractor export in index.html"
+    assert "complexity_tier" in html and "permit_relevance" in html, "Missing v1.1 adaptive fields in index.html"
     for url in REQUIRED_LINKS:
         assert url in html, f"Missing required canonical link {url}"
 
@@ -117,7 +135,7 @@ def main() -> None:
             assert 'rel="nofollow noopener noreferrer"' in tag, f"Missing rel on instabids.ai link: {tag}"
 
     print(
-        f"STORM_STUDIO_OK trades={len(trades)} five_module=57 scope_items={total_scope} "
+        f"STORM_STUDIO_OK trades={len(trades)} five_module=73 scope_items={total_scope} "
         f"exclusions={total_excl} overlays={len(overlays)} jurisdictions={len(states)} cities={len(cities)} "
         f"p0_safety=true zero_fetch=true zero_innerHTML=true"
     )

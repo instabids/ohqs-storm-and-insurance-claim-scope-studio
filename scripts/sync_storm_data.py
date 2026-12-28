@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bundle P0-hardened OHQS v1.11.2 (59 forms, 57 5-module packs, 75 overlays) into zero-fetch site/storm-data.js."""
+"""Bundle P0-hardened OHQS v1.13.0 (75 adaptive forms, 73 5-module packs, 77 overlays) into zero-fetch site/storm-data.js."""
 
 from __future__ import annotations
 
@@ -26,9 +26,9 @@ def main() -> None:
     overlays_doc = json.loads((OHQS_DIR / "city-overlays.v1.json").read_text(encoding="utf-8"))
     overlays_raw = overlays_doc["overlays"]
 
-    assert len(forms_raw) == 59, f"Expected 59 forms, got {len(forms_raw)}"
-    assert len(packs_raw) == 57, f"Expected 57 5-module packs, got {len(packs_raw)}"
-    assert len(overlays_raw) == 75, f"Expected 75 overlays, got {len(overlays_raw)}"
+    assert len(forms_raw) == 75, f"Expected 75 forms, got {len(forms_raw)}"
+    assert len(packs_raw) == 73, f"Expected 73 5-module packs, got {len(packs_raw)}"
+    assert len(overlays_raw) == 77, f"Expected 77 overlays, got {len(overlays_raw)}"
 
     packs_by_id = {p["pack_id"]: p for p in packs_raw}
 
@@ -73,6 +73,8 @@ def main() -> None:
                 "pack_id": pid,
                 "trade_slug": fm["trade"]["public_slug"],
                 "job_mode": fm["job_mode"],
+                "complexity_tier": fm["complexity_tier"],
+                "permit_relevance": fm["permit_relevance"],
                 "has_five_module": pk is not None,
                 "question_count": len(fm.get("questions") or []),
                 "scope_items": scope_items,
@@ -106,7 +108,7 @@ def main() -> None:
         )
 
     payload = {
-        "ohqs_version": "1.11.2",
+        "ohqs_version": "1.13.0",
         "counts": {
             "trades": len(trades),
             "five_module_packs": len(packs_raw),
@@ -121,7 +123,7 @@ def main() -> None:
 
     OUT_JS.parent.mkdir(parents=True, exist_ok=True)
     OUT_JS.write_text(
-        "// Auto-generated from OHQS v1.11.2 (CC BY 4.0) by scripts/sync_storm_data.py.\n"
+        "// Auto-generated from OHQS v1.13.0 (CC BY 4.0) by scripts/sync_storm_data.py.\n"
         "window.OHQS_STORM_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n",
         encoding="utf-8",
     )

@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate bundled OHQS v1.11.2 data, §3.5 physical safety, DOM safety, and link hygiene
+      - name: Validate bundled OHQS v1.13.0 data, §3.5 physical safety, DOM safety, and link hygiene
         run: python3 tests/validate_storm_studio.py
       - name: Parse storm-data.js and site/index.html with Node 22 vm.Script
         run: |
