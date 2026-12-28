@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-storm-and-insurance-claim-scope-studio bundled OHQS v1.16.0 data, §3.5 safety, DOM safety, and link hygiene."""
+"""Validate ohqs-storm-and-insurance-claim-scope-studio bundled OHQS v1.17.0 data, §3.5 safety, DOM safety, and link hygiene."""
 
 from __future__ import annotations
 
@@ -51,12 +51,12 @@ def main() -> None:
 
     trades = bundle["trades"]
     overlays = bundle["overlays"]
-    assert len(trades) == 91, f"Expected 91 trades, got {len(trades)}"
+    assert len(trades) == 95, f"Expected 95 trades, got {len(trades)}"
     trade_ids = {t["pack_id"] for t in trades}
     assert WAVE23_PACKS.issubset(trade_ids), f"Missing published Wave 23 packs: {WAVE23_PACKS - trade_ids}"
 
     five_mod = [t for t in trades if t["has_five_module"]]
-    assert len(five_mod) == 89
+    assert len(five_mod) == 93
     for t in five_mod:
         assert len(t["scope_items"]) > 0, f"Empty scope_items on {t['pack_id']}"
         assert len(t["exclusions"]) > 0, f"Empty exclusions on {t['pack_id']}"
@@ -127,7 +127,7 @@ def main() -> None:
             assert 'rel="nofollow noopener noreferrer"' in tag, f"Missing rel on instabids.ai link: {tag}"
 
     print(
-        f"STORM_STUDIO_OK trades={len(trades)} five_module=89 scope_items={total_scope} "
+        f"STORM_STUDIO_OK trades={len(trades)} five_module=93 scope_items={total_scope} "
         f"exclusions={total_excl} overlays={len(overlays)} jurisdictions={len(states)} cities={len(cities)} "
         f"p0_safety=true zero_fetch=true zero_innerHTML=true"
     )

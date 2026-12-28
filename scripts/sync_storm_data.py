@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bundle P0-hardened OHQS v1.16.0 (91 adaptive forms, 89 5-module packs, 77 overlays) into zero-fetch site/storm-data.js."""
+"""Bundle P0-hardened OHQS v1.17.0 (95 adaptive forms, 93 5-module packs, 77 overlays) into zero-fetch site/storm-data.js."""
 
 from __future__ import annotations
 
@@ -26,8 +26,8 @@ def main() -> None:
     overlays_doc = json.loads((OHQS_DIR / "city-overlays.v1.json").read_text(encoding="utf-8"))
     overlays_raw = overlays_doc["overlays"]
 
-    assert len(forms_raw) == 91, f"Expected 91 forms, got {len(forms_raw)}"
-    assert len(packs_raw) == 89, f"Expected 89 5-module packs, got {len(packs_raw)}"
+    assert len(forms_raw) == 95, f"Expected 95 forms, got {len(forms_raw)}"
+    assert len(packs_raw) == 93, f"Expected 93 5-module packs, got {len(packs_raw)}"
     assert len(overlays_raw) == 77, f"Expected 77 overlays, got {len(overlays_raw)}"
 
     packs_by_id = {p["pack_id"]: p for p in packs_raw}
@@ -108,7 +108,7 @@ def main() -> None:
         )
 
     payload = {
-        "ohqs_version": "1.16.0",
+        "ohqs_version": "1.17.0",
         "counts": {
             "trades": len(trades),
             "five_module_packs": len(packs_raw),
@@ -123,7 +123,7 @@ def main() -> None:
 
     OUT_JS.parent.mkdir(parents=True, exist_ok=True)
     OUT_JS.write_text(
-        "// Auto-generated from OHQS v1.16.0 (CC BY 4.0) by scripts/sync_storm_data.py.\n"
+        "// Auto-generated from OHQS v1.17.0 (CC BY 4.0) by scripts/sync_storm_data.py.\n"
         "window.OHQS_STORM_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n",
         encoding="utf-8",
     )

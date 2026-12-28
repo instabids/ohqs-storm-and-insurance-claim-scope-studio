@@ -2,7 +2,7 @@
 
 **Live Static Utility:** [instabids.github.io/ohqs-storm-and-insurance-claim-scope-studio](https://instabids.github.io/ohqs-storm-and-insurance-claim-scope-studio/)
 
-Zero-dependency, zero-cookie, zero-fetch client-side **Post-Storm & Insurance-Claim Damage Scope & Documentation Studio** powered by the physical-safety-hardened **Open Home Quote Standard (OHQS `v1.16.0`)** — covering Roofing, Siding, Tree, Gutter, Fence, Water Damage, Window, and HVAC storm recovery packs (plus all **91 published residential trade packs** and **77 published flagship municipal permit overlays across 45 U.S. states + Washington, D.C. / 63 cities**).
+Zero-dependency, zero-cookie, zero-fetch client-side **Post-Storm & Insurance-Claim Damage Scope & Documentation Studio** powered by the physical-safety-hardened **Open Home Quote Standard (OHQS `v1.17.0`)** — covering Roofing, Siding, Tree, Gutter, Fence, Water Damage, Window, and HVAC storm recovery packs (plus all **95 published residential trade packs** and **77 published flagship municipal permit overlays across 45 U.S. states + Washington, D.C. / 63 cities**).
 
 ## Physical Safety First (`OHQS STANDARD.md §3.5`)
 
@@ -12,15 +12,15 @@ Zero-dependency, zero-cookie, zero-fetch client-side **Post-Storm & Insurance-Cl
 
 ## What It Does
 
-- **Structured Post-Storm Damage Log:** Record hail, wind, tree-impact, flood, and storm-debris physical observations by elevation/room, storm event date, and severity, mapped cleanly to OHQS `v1.16.0` trades.
+- **Structured Post-Storm Damage Log:** Record hail, wind, tree-impact, flood, and storm-debris physical observations by elevation/room, storm event date, and severity, mapped cleanly to OHQS `v1.17.0` trades.
 - **Safe Ground-Level Documentation & Adjuster Packet Checklist:** Track pre-mitigation wide-angle photos, temporary tarp/dry-out receipts, municipal permit checks, and written scope comparisons (strictly informational — never insurance or legal advice).
-- **Trade-Grouped Anonymous Three-Bid RFP Packets (`Bidder A`, `Bidder B`, `Bidder C`):** Combines logged storm damage items with OHQS `v1.16.0` baseline physical scope checklists, standard exclusions, safe photo prompts, and local `.gov` municipal permit rules + SHA-256 capture digests.
+- **Trade-Grouped Anonymous Three-Bid RFP Packets (`Bidder A`, `Bidder B`, `Bidder C`):** Combines logged storm damage items with OHQS `v1.17.0` baseline physical scope checklists, standard exclusions, safe photo prompts, and local `.gov` municipal permit rules + SHA-256 capture digests.
 - **Offline Exports:** Print / Save PDF (`@media print`), Download Claim Documentation & 3-Bid RFP Markdown (`.md`), Download Damage Log CSV (`.csv`), and Download Structured JSON (`.json`).
 
 ## Strict Product & Privacy Boundaries
 
 - **Zero invented prices, deductibles, or claim payout estimates:** Documents physical storm observations and scope specifications only. Contractors enter their own written pricing directly.
-- **Zero telemetry, zero cookies, zero browser storage, zero runtime fetches:** Runs 100% locally in your browser using bundled OHQS `v1.16.0` data (`site/storm-data.js`) with DOM-safe `createElement` / `textContent` rendering (zero `innerHTML`).
+- **Zero telemetry, zero cookies, zero browser storage, zero runtime fetches:** Runs 100% locally in your browser using bundled OHQS `v1.17.0` data (`site/storm-data.js`) with DOM-safe `createElement` / `textContent` rendering (zero `innerHTML`).
 
 ## Canonical Resources on `instabids.ai`
 
@@ -39,4 +39,4 @@ python3 tests/validate_storm_studio.py
 ## License
 
 - Software, HTML, CSS, JavaScript, and tooling: [MIT License](LICENSE) — © InstaBids Labs, Inc.
-- Bundled OHQS `v1.16.0` trade scope packs & municipal permit overlays: **CC BY 4.0** — see [DATA-LICENSE.md](DATA-LICENSE.md).
+- Bundled OHQS `v1.17.0` trade scope packs & municipal permit overlays: **CC BY 4.0** — see [DATA-LICENSE.md](DATA-LICENSE.md).
