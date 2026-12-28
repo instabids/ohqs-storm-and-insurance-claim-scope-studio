@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "OHQS Post-Storm & Insurance-Claim Damage Scope & Documentation Studio"
+message: "If you reference this open-source post-storm damage documentation and three-bid scope utility, please cite it using the metadata below."
+type: software
+authors:
+  - name: "InstaBids Labs, Inc."
+    website: "https://instabids.ai"
+repository-code: "https://github.com/instabids/ohqs-storm-and-insurance-claim-scope-studio"
+url: "https://instabids.github.io/ohqs-storm-and-insurance-claim-scope-studio/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-28"
+keywords:
+  - open-home-quote-standard
+  - disaster-recovery
+  - storm-damage
+  - insurance-claim-documentation
+  - home-improvement
+  - civic-tech

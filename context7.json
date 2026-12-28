@@ -1,0 +1,10 @@
+{
+  "projectTitle": "OHQS Post-Storm & Insurance-Claim Damage Scope & Documentation Studio",
+  "description": "Zero-dependency, zero-cookie, zero-fetch client-side Post-Storm & Insurance-Claim Damage Scope & Documentation Studio powered by OHQS v1.11.1 (59 published trade packs, 57 live 5-module packs, 75 municipal overlays across 45 U.S. states + DC / 61 cities).",
+  "folders": ["site", "scripts", "tests"],
+  "rules": [
+    "Strictly follows OHQS STANDARD.md §3.5 physical safety rules: ground-level safe-distance photo/video documentation only — never climb roofs, never approach downed lines, keep electrical panel doors closed without removing covers, and never step into standing water near outlets or appliances.",
+    "Builds physical damage logs, adjuster-ready documentation checklists, and anonymous three-bid contractor RFP packets (Bidder A/B/C) only — never invented dollar prices, claim payout estimates, or legal/insurance advice.",
+    "Runs 100% client-side with zero runtime external fetch(), zero cookies, zero browser storage, and zero innerHTML usage."
+  ]
+}

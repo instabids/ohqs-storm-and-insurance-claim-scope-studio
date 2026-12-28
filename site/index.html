@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OHQS Post-Storm &amp; Insurance-Claim Damage Scope &amp; Documentation Studio — InstaBids Open Source</title>
+    <meta
+      name="description"
+      content="Zero-dependency, zero-cookie client-side Post-Storm & Insurance-Claim Damage Scope & Documentation Studio powered by OHQS v1.11.1 (59 trade packs, 75 municipal overlays across 45 U.S. states + DC)."
+    />
+    <link rel="canonical" href="https://instabids.github.io/ohqs-storm-and-insurance-claim-scope-studio/" />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --ink: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #0f766e;
+        --accent-soft: #f0fdfa;
+        --danger-bg: #fef2f2;
+        --danger-border: #fecaca;
+        --danger-ink: #991b1b;
+        --warn-bg: #fffbeb;
+        --warn-border: #fde68a;
+        --warn-ink: #92400e;
+        --hero-bg: #0f172a;
+        --hero-ink: #f8fafc;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      header.hero {
+        background: var(--hero-bg);
+        color: var(--hero-ink);
+        padding: 2rem 1.25rem 1.75rem;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+      .eyebrow {
+        margin: 0 0 0.35rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #5eead4;
+        font-weight: 700;
+      }
+      h1 {
+        margin: 0 0 0.6rem;
+        font-size: 1.85rem;
+        letter-spacing: -0.02em;
+      }
+      .lead {
+        margin: 0 0 1rem;
+        max-width: 82ch;
+        color: #cbd5e1;
+        font-size: 0.96rem;
+      }
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.24rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        background: #1e293b;
+        color: #e2e8f0;
+        border: 1px solid #334155;
+      }
+      .badge.teal {
+        background: #134e4a;
+        border-color: #14b8a6;
+        color: #ccfbf1;
+      }
+      main {
+        padding: 1.5rem 1.25rem 3rem;
+        display: grid;
+        gap: 1.25rem;
+      }
+      .safety-banner {
+        background: var(--danger-bg);
+        border: 1px solid var(--danger-border);
+        color: var(--danger-ink);
+        border-radius: 10px;
+        padding: 0.9rem 1.1rem;
+        font-size: 0.88rem;
+      }
+      .safety-banner ul {
+        margin: 0.45rem 0 0;
+        padding-left: 1.2rem;
+      }
+      .notice {
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-border);
+        color: var(--warn-ink);
+        border-radius: 10px;
+        padding: 0.8rem 1rem;
+        font-size: 0.86rem;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.2rem 1.25rem;
+      }
+      .card h2 {
+        margin: 0 0 0.35rem;
+        font-size: 1.2rem;
+      }
+      .sub {
+        margin: 0 0 1rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 0.75rem;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.85rem 1rem;
+      }
+      .stat strong {
+        display: block;
+        font-size: 1.35rem;
+      }
+      .stat span {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 0.85rem;
+      }
+      label.field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      input[type="text"],
+      input[type="date"],
+      select,
+      textarea {
+        font: inherit;
+        font-weight: 400;
+        padding: 0.48rem 0.65rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--ink);
+        width: 100%;
+      }
+      textarea {
+        min-height: 64px;
+        resize: vertical;
+      }
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      button {
+        font: inherit;
+        font-size: 0.84rem;
+        font-weight: 600;
+        padding: 0.45rem 0.82rem;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+      button.small {
+        padding: 0.28rem 0.58rem;
+        font-size: 0.77rem;
+      }
+      button.danger {
+        color: #991b1b;
+        border-color: #fecaca;
+        background: #fef2f2;
+      }
+      .check-list,
+      .damage-list,
+      .packet-list {
+        display: grid;
+        gap: 0.75rem;
+      }
+      .check-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        font-size: 0.86rem;
+        padding: 0.45rem 0.65rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #fcfcfd;
+        cursor: pointer;
+      }
+      .damage-item {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.9rem 1rem;
+        background: #fcfcfd;
+        display: grid;
+        gap: 0.5rem;
+      }
+      .packet-card {
+        border: 1px solid #99f6e4;
+        background: var(--accent-soft);
+        border-radius: 10px;
+        padding: 1rem 1.05rem;
+        display: grid;
+        gap: 0.65rem;
+      }
+      .item-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .item-code {
+        font-weight: 700;
+        font-size: 0.94rem;
+        color: var(--accent);
+      }
+      .sev-tag {
+        font-size: 0.74rem;
+        padding: 0.14rem 0.48rem;
+        border-radius: 6px;
+        background: #e2e8f0;
+        color: #1e293b;
+        font-weight: 600;
+      }
+      .rfp-pre {
+        margin: 0;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 0.7rem 0.8rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.76rem;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 280px;
+        overflow: auto;
+      }
+      .overlay-box {
+        display: grid;
+        gap: 0.65rem;
+        font-size: 0.88rem;
+      }
+      .quote-block {
+        border-left: 3px solid var(--accent);
+        padding: 0.45rem 0.75rem;
+        background: #f8fafc;
+        margin: 0;
+        font-size: 0.84rem;
+        color: #334155;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.76rem;
+        word-break: break-all;
+      }
+      .links-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 0.5rem 1rem;
+        margin: 0.5rem 0 0;
+        padding-left: 1.15rem;
+        font-size: 0.88rem;
+      }
+      a { color: var(--accent); }
+      footer {
+        border-top: 1px solid var(--border);
+        padding-top: 1rem;
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      @media print {
+        header.hero {
+          background: #ffffff;
+          color: #0f172a;
+          border-bottom: 2px solid #0f172a;
+          padding: 0.75rem 0;
+        }
+        .lead { color: #334155; }
+        .no-print { display: none !important; }
+        body { background: #ffffff; }
+        .card, .damage-item, .packet-card, .safety-banner { break-inside: avoid; border-color: #94a3b8; }
+        .rfp-pre { max-height: none; overflow: visible; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">InstaBids Open Source · Open Home Quote Standard (OHQS v1.11.1)</p>
+        <h1>Post-Storm &amp; Insurance-Claim Damage Scope &amp; Documentation Studio</h1>
+        <p class="lead">
+          Document post-storm exterior and interior damage safely from ground level, build adjuster-ready documentation packets, and generate trade-grouped anonymous 3-bid RFP scopes (`Bidder A / B / C`) powered by OHQS v1.11.1 (`59` trade packs &amp; `75` published municipal overlays across `45` U.S. states + DC).
+        </p>
+        <div class="pill-row">
+          <span class="badge teal" id="badge-counts">OHQS v1.11.1 · 59 Packs · 75 Overlays (61 Cities)</span>
+          <span class="badge">Ground-Level Safe Photos Only</span>
+          <span class="badge">Zero Invented Prices</span>
+          <span class="badge">Zero Cookies &amp; Zero Storage</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="safety-banner" aria-label="Physical safety rules">
+        <strong>Physical Safety First (OHQS STANDARD.md §3.5):</strong>
+        <ul>
+          <li><strong>Stay on the ground:</strong> Take all roof, chimney, tree, and upper-story photos from a safe distance on the ground. Never climb onto a wet, steep, or storm-damaged roof or lean near damaged eaves.</li>
+          <li><strong>Downed utility lines &amp; electrical gear:</strong> Stay well clear of downed power lines, leaning poles, and damaged service masts. Keep electrical panel doors closed and never remove any cover.</li>
+          <li><strong>Standing water:</strong> Never step into standing water near outlets, appliances, or electrical panels; document interior moisture only from dry, safe vantage points.</li>
+        </ul>
+      </section>
+
+      <div class="notice">
+        <strong>Product Boundary:</strong> This offline utility builds physical damage logs, ground-level photo documentation checklists, and blank contractor three-bid RFP scopes only. It never suggests dollar prices, deductibles, or claim payout estimates, and is not insurance or legal advice.
+      </div>
+
+      <section class="stats" aria-label="Storm packet summary">
+        <div class="stat"><strong id="stat-items">0</strong><span>Damage Items Logged</span></div>
+        <div class="stat"><strong id="stat-packets">0</strong><span>Trade-Grouped 3-Bid RFPs</span></div>
+        <div class="stat"><strong id="stat-docs">0 / 0</strong><span>Documentation Checks Complete</span></div>
+        <div class="stat"><strong id="stat-overlay">Nationwide</strong><span>Municipal Permit Reference</span></div>
+      </section>
+
+      <section class="card">
+        <h2>1. Storm Event &amp; Municipal Overlay Setup</h2>
+        <p class="sub">
+          Choose your municipal permit overlay from OHQS v1.11.1 and record optional session-only event context. All entries stay strictly in browser memory.
+        </p>
+        <div class="grid-2">
+          <label class="field">
+            Municipal Permit Overlay (75 Published Overlays · 45 States + DC / 61 Cities)
+            <select id="overlay-select"></select>
+          </label>
+          <label class="field">
+            Storm Event Type
+            <select id="event-type">
+              <option value="Wind &amp; Hail Storm">Wind &amp; Hail Storm</option>
+              <option value="Tropical Storm / Hurricane">Tropical Storm / Hurricane</option>
+              <option value="Severe Thunderstorm &amp; Fallen Tree">Severe Thunderstorm &amp; Fallen Tree</option>
+              <option value="Heavy Rain &amp; Water Intrusion">Heavy Rain &amp; Water Intrusion</option>
+              <option value="Winter Freeze / Ice Storm">Winter Freeze / Ice Storm</option>
+            </select>
+          </label>
+          <label class="field">
+            Date of Storm Event (Optional)
+            <input id="event-date" type="date" />
+          </label>
+          <label class="field">
+            Claim / Documentation Reference (Optional — No Sensitive PII)
+            <input id="claim-ref" type="text" placeholder="e.g. Storm Packet #2026-S1" />
+          </label>
+          <label class="field">
+            Temporary Mitigation Notes (Optional)
+            <input id="mitigation-notes" type="text" placeholder="e.g. Emergency board-up or dry-out scheduled; keep receipts" />
+          </label>
+          <label class="field">
+            Written Bid Return Window (Optional)
+            <input id="bid-window" type="text" placeholder="e.g. Return itemized written scope &amp; bid within 5 calendar days" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Log Storm Damage Observations Across 8 Core Trades (or Any OHQS Pack)</h2>
+        <p class="sub">
+          Quick-add a post-storm damage preset (Roofing, Siding, Tree, Gutter, Fence, Water Damage, Window, HVAC) or enter a custom ground-level physical observation mapped to any of the 59 OHQS v1.11.1 trade packs.
+        </p>
+
+        <div class="btn-row no-print" id="preset-row" style="margin-bottom:1rem;"></div>
+
+        <div class="grid-2 no-print" style="padding:0.9rem;border:1px solid var(--border);border-radius:10px;background:#f8fafc;margin-bottom:1rem;">
+          <label class="field">
+            Storm Damage System
+            <select id="cat-select"></select>
+          </label>
+          <label class="field">
+            Mapped OHQS Trade Pack (59 Packs)
+            <select id="trade-select"></select>
+          </label>
+          <label class="field">
+            Elevation / Room Location
+            <input id="loc-input" type="text" placeholder="e.g. South Roof Slope &amp; Rear Elevation" />
+          </label>
+          <label class="field">
+            Urgency / Stabilization Priority
+            <select id="prio-select">
+              <option value="Immediate Dry-In / Hazard">Immediate Dry-In / Hazard</option>
+              <option value="Primary Restoration" selected>Primary Restoration</option>
+              <option value="Secondary Exterior">Secondary Exterior</option>
+            </select>
+          </label>
+          <label class="field" style="grid-column:1 / -1;">
+            Safe Ground-Level Physical Observation (No Prices)
+            <textarea id="obs-input" placeholder="Describe visible physical damage observed from a safe distance (no dollar figures)."></textarea>
+          </label>
+          <div class="btn-row" style="grid-column:1 / -1;">
+            <button type="button" class="primary" id="add-damage-btn">+ Add Damage Observation</button>
+          </div>
+        </div>
+
+        <div id="damage-list" class="damage-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>3. Safe Ground-Level Claim &amp; Adjuster Documentation Checklist</h2>
+        <p class="sub">
+          Track dated physical evidence before permanent repairs begin so adjusters and contractors review the same baseline record.
+        </p>
+        <div id="doc-checklist" class="check-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>4. Trade-Grouped Anonymous Three-Bid RFP Packets (`Bidder A / B / C`)</h2>
+        <p class="sub">
+          Combines your logged storm damage items with OHQS v1.11.1 baseline physical scopes, standard exclusions, safe photo prompts, and matched municipal permit citations.
+        </p>
+        <div id="packet-list" class="packet-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>5. Local Municipal `.gov` Permit-Rule Callout</h2>
+        <p class="sub">
+          Check local building-department permit rules and SHA-256 capture digests from OHQS v1.11.1 before signing any post-storm repair contract.
+        </p>
+        <div id="overlay-panel" class="overlay-box"></div>
+      </section>
+
+      <section class="card no-print">
+        <h2>6. Offline Exports &amp; Canonical References</h2>
+        <p class="sub">
+          Print or download your complete post-storm documentation packet, damage CSV log, and three-bid RFP scopes offline.
+        </p>
+        <div class="btn-row" style="margin-bottom:1rem;">
+          <button type="button" class="primary" id="print-btn">Print / Save PDF</button>
+          <button type="button" id="export-md-btn">Download Storm Packet (.md)</button>
+          <button type="button" id="export-csv-btn">Download Damage Log (.csv)</button>
+          <button type="button" id="export-json-btn">Download Structured JSON (.json)</button>
+        </div>
+        <ul class="links-grid">
+          <li><a href="https://instabids.ai/us/disaster-recovery-contractor-bid-and-permit-checklist" rel="nofollow noopener noreferrer">Disaster Recovery Contractor Bid &amp; Permit Checklist</a></li>
+          <li><a href="https://instabids.ai/us/scope-checklists/contractor-bid-sheet-builder" rel="nofollow noopener noreferrer">InstaBids Contractor Bid-Sheet Builder</a></li>
+          <li><a href="https://instabids.ai/us/building-permits" rel="nofollow noopener noreferrer">U.S. Building Permits Reference Hub</a></li>
+          <li><a href="https://instabids.ai/us/scope-checklists/coverage" rel="nofollow noopener noreferrer">OHQS Scope Checklists Coverage Matrix</a></li>
+          <li><a href="https://instabids.ai" rel="nofollow noopener noreferrer">InstaBids Home Marketplace (instabids.ai)</a></li>
+        </ul>
+      </section>
+
+      <footer>
+        Maintained openly by <strong>InstaBids Labs, Inc.</strong> ·
+        <a href="https://github.com/instabids/ohqs-storm-and-insurance-claim-scope-studio" rel="noopener noreferrer">Source on GitHub</a> ·
+        <a href="https://instabids.github.io/" rel="noopener noreferrer">InstaBids Open Source Hub</a> ·
+        <a href="https://instabids.ai" rel="nofollow noopener noreferrer">instabids.ai</a>.
+        Software under MIT License; bundled OHQS v1.11.1 schemas and public-record overlays under CC BY 4.0.
+      </footer>
+    </main>
+
+    <script src="./storm-data.js"></script>
+    <script>
+      (function () {
+        const DATA = window.OHQS_STORM_DATA;
+        if (!DATA || !Array.isArray(DATA.trades) || !Array.isArray(DATA.overlays)) {
+          return;
+        }
+
+        const STORM_SYSTEMS = [
+          { label: "Roofing", defaultPack: "roof.replacement" },
+          { label: "Siding", defaultPack: "siding.repair" },
+          { label: "Tree &amp; Debris", defaultPack: "tree_service.maintenance" },
+          { label: "Gutter &amp; Downspout", defaultPack: "gutter.repair" },
+          { label: "Fence", defaultPack: "fence.repair" },
+          { label: "Water Damage", defaultPack: "water_damage_restoration.repair" },
+          { label: "Window &amp; Door", defaultPack: "windows_and_doors.replacement" },
+          { label: "HVAC Exterior", defaultPack: "hvac.repair" }
+        ];
+
+        const QUICK_PRESETS = [
+          {
+            btn: "+ Roofing",
+            system: "Roofing",
+            packId: "roof.replacement",
+            location: "Front & South Roof Slopes (Ground View)",
+            priority: "Immediate Dry-In / Hazard",
+            observation: "Missing and creased shingles plus displaced ridge cap visible from ground level after wind and hail event."
+          },
+          {
+            btn: "+ Siding",
+            system: "Siding",
+            packId: "siding.repair",
+            location: "West Exterior Elevation",
+            priority: "Primary Restoration",
+            observation: "Cracked siding panels and hail dents along lower wall cladding and corner trim."
+          },
+          {
+            btn: "+ Tree Impact",
+            system: "Tree & Debris",
+            packId: "tree_service.maintenance",
+            location: "Rear Yard Perimeter (Clear of Utility Lines)",
+            priority: "Immediate Dry-In / Hazard",
+            observation: "Split canopy limb resting across yard structure; evaluate safe rigging, removal, and debris haul-away."
+          },
+          {
+            btn: "+ Gutters",
+            system: "Gutter & Downspout",
+            packId: "gutter.repair",
+            location: "North Eave & Corner Downspout",
+            priority: "Secondary Exterior",
+            observation: "Hail-dented gutter trough and detached downspout elbow pulling away from fascia board."
+          },
+          {
+            btn: "+ Fence",
+            system: "Fence",
+            packId: "fence.repair",
+            location: "East Property Line",
+            priority: "Secondary Exterior",
+            observation: "Two wind-felled fence sections and leaning corner post along backyard boundary."
+          },
+          {
+            btn: "+ Water Damage",
+            system: "Water Damage",
+            packId: "water_damage_restoration.repair",
+            location: "Upper Hallway Ceiling (Documented From Dry Area)",
+            priority: "Immediate Dry-In / Hazard",
+            observation: "Expanding ceiling stain and damp drywall observed from dry hallway floor; evaluate moisture mapping and safe dry-out."
+          },
+          {
+            btn: "+ Window",
+            system: "Window & Door",
+            packId: "windows_and_doors.replacement",
+            location: "South Living Room Window",
+            priority: "Primary Restoration",
+            observation: "Cracked outer glazing pane and damaged window screen from wind-blown debris."
+          },
+          {
+            btn: "+ HVAC Condenser",
+            system: "HVAC Exterior",
+            packId: "hvac.repair",
+            location: "Side Yard Condenser Pad (Safe Distance)",
+            priority: "Primary Restoration",
+            observation: "Hail-flattened exterior condenser coil fins and displaced hail guard noted from ground level."
+          }
+        ];
+
+        const DOC_CHECKS = [
+          { id: "ground_wide", label: "Dated wide-angle exterior photos taken strictly from ground level on all 4 elevations", done: false },
+          { id: "safe_interior", label: "Interior water-intrusion photos taken only from dry, safe areas away from outlets and appliances", done: false },
+          { id: "mitigation_log", label: "Temporary dry-in, tarp, or board-up dates and receipts logged (without discarding damaged materials prematurely)", done: false },
+          { id: "permit_check", label: "Local building-department permit rules checked before signing any storm-repair contract", done: false },
+          { id: "three_bids", label: "Three identical written scope-locked contractor RFPs (Bidder A / B / C) prepared for apples-to-apples comparison", done: false },
+          { id: "no_pressure", label: "Confirmed no assignment-of-benefits or blank contract signed before reviewing written scope & local permit requirements (informational reminder, not legal advice)", done: false }
+        ];
+
+        let selectedOverlayId = "";
+        let itemSeq = 1;
+        let items = [];
+
+        const overlaySelect = document.getElementById("overlay-select");
+        const eventTypeEl = document.getElementById("event-type");
+        const eventDateEl = document.getElementById("event-date");
+        const claimRefEl = document.getElementById("claim-ref");
+        const mitigationEl = document.getElementById("mitigation-notes");
+        const bidWindowEl = document.getElementById("bid-window");
+
+        const catSelect = document.getElementById("cat-select");
+        const tradeSelect = document.getElementById("trade-select");
+        const locInput = document.getElementById("loc-input");
+        const prioSelect = document.getElementById("prio-select");
+        const obsInput = document.getElementById("obs-input");
+
+        const badgeCountsEl = document.getElementById("badge-counts");
+        const statItemsEl = document.getElementById("stat-items");
+        const statPacketsEl = document.getElementById("stat-packets");
+        const statDocsEl = document.getElementById("stat-docs");
+        const statOverlayEl = document.getElementById("stat-overlay");
+        const presetRowEl = document.getElementById("preset-row");
+        const damageListEl = document.getElementById("damage-list");
+        const docChecklistEl = document.getElementById("doc-checklist");
+        const packetListEl = document.getElementById("packet-list");
+        const overlayPanelEl = document.getElementById("overlay-panel");
+
+        function formatPackLabel(t) {
+          const nice = t.pack_id.replace(/[._]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+          return nice + (t.has_five_module ? " (5-Module)" : " (Core Form)");
+        }
+
+        function getTradeById(pid) {
+          return DATA.trades.find((t) => t.pack_id === pid) || DATA.trades[0];
+        }
+
+        function getOverlay() {
+          if (!selectedOverlayId) return null;
+          return DATA.overlays.find((o) => o.overlay_id === selectedOverlayId) || null;
+        }
+
+        function addDamageItem(entry) {
+          items.push({
+            id: "D-" + String(itemSeq++).padStart(2, "0"),
+            system: entry.system,
+            packId: entry.packId,
+            location: entry.location || "",
+            priority: entry.priority || "Primary Restoration",
+            observation: entry.observation || ""
+          });
+          renderItems();
+          renderPackets();
+          updateStats();
+        }
+
+        function populateControls() {
+          badgeCountsEl.textContent =
+            "OHQS v" + DATA.ohqs_version + " · " + DATA.counts.trades + " Packs · " + DATA.counts.overlays + " Overlays (" + DATA.counts.cities + " Cities)";
+
+          catSelect.textContent = "";
+          for (const s of STORM_SYSTEMS) {
+            const opt = document.createElement("option");
+            const cleanLabel = s.label.replace(/&amp;/g, "&");
+            opt.value = cleanLabel;
+            opt.textContent = cleanLabel;
+            catSelect.appendChild(opt);
+          }
+
+          tradeSelect.textContent = "";
+          for (const t of DATA.trades) {
+            const opt = document.createElement("option");
+            opt.value = t.pack_id;
+            opt.textContent = formatPackLabel(t);
+            tradeSelect.appendChild(opt);
+          }
+          tradeSelect.value = STORM_SYSTEMS[0].defaultPack;
+
+          overlaySelect.textContent = "";
+          const noneOpt = document.createElement("option");
+          noneOpt.value = "";
+          noneOpt.textContent = "Nationwide Baseline (No Municipal Overlay Selected)";
+          overlaySelect.appendChild(noneOpt);
+
+          const sorted = DATA.overlays.slice().sort((a, b) => {
+            if (a.state !== b.state) return a.state.localeCompare(b.state);
+            if (a.city !== b.city) return a.city.localeCompare(b.city);
+            return a.trade_slug.localeCompare(b.trade_slug);
+          });
+          for (const o of sorted) {
+            const opt = document.createElement("option");
+            opt.value = o.overlay_id;
+            opt.textContent = o.state + " — " + o.city + " (" + o.trade_slug + ")";
+            overlaySelect.appendChild(opt);
+          }
+
+          presetRowEl.textContent = "";
+          for (const p of QUICK_PRESETS) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "small";
+            btn.textContent = p.btn;
+            btn.addEventListener("click", () => addDamageItem(p));
+            presetRowEl.appendChild(btn);
+          }
+        }
+
+        function renderDocChecklist() {
+          docChecklistEl.textContent = "";
+          for (const item of DOC_CHECKS) {
+            const lbl = document.createElement("label");
+            lbl.className = "check-row";
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = item.done;
+            cb.addEventListener("change", () => {
+              item.done = cb.checked;
+              updateStats();
+            });
+            lbl.appendChild(cb);
+            const sp = document.createElement("span");
+            sp.textContent = item.label;
+            lbl.appendChild(sp);
+            docChecklistEl.appendChild(lbl);
+          }
+        }
+
+        function renderItems() {
+          damageListEl.textContent = "";
+          if (items.length === 0) {
+            const p = document.createElement("p");
+            p.className = "sub";
+            p.style.margin = "0";
+            p.textContent = "No storm damage observations logged yet. Click a quick-add button or enter a custom observation above.";
+            damageListEl.appendChild(p);
+            return;
+          }
+
+          items.forEach((it, idx) => {
+            const box = document.createElement("article");
+            box.className = "damage-item";
+
+            const head = document.createElement("div");
+            head.className = "item-head";
+
+            const left = document.createElement("div");
+            left.className = "btn-row";
+            const code = document.createElement("span");
+            code.className = "item-code";
+            code.textContent = it.id + " · " + it.system + " -> " + it.packId;
+            left.appendChild(code);
+
+            const sev = document.createElement("span");
+            sev.className = "sev-tag";
+            sev.textContent = it.priority + (it.location ? " · " + it.location : "");
+            left.appendChild(sev);
+            head.appendChild(left);
+
+            const rmBtn = document.createElement("button");
+            rmBtn.type = "button";
+            rmBtn.className = "small danger no-print";
+            rmBtn.textContent = "Remove";
+            rmBtn.addEventListener("click", () => {
+              items.splice(idx, 1);
+              renderItems();
+              renderPackets();
+              updateStats();
+            });
+            head.appendChild(rmBtn);
+            box.appendChild(head);
+
+            const obs = document.createElement("p");
+            obs.style.margin = "0";
+            obs.style.fontSize = "0.88rem";
+            obs.textContent = it.observation;
+            box.appendChild(obs);
+
+            damageListEl.appendChild(box);
+          });
+        }
+
+        function groupByTrade() {
+          const map = new Map();
+          for (const it of items) {
+            if (!map.has(it.packId)) map.set(it.packId, []);
+            map.get(it.packId).push(it);
+          }
+          return Array.from(map.entries());
+        }
+
+        function buildTradePacketText(packId, tradeItems) {
+          const trade = getTradeById(packId);
+          const o = getOverlay();
+          const lines = [
+            "POST-STORM ANONYMOUS THREE-BID RFP PACKET (BIDDER A / BIDDER B / BIDDER C)",
+            "Standard: OHQS v" + DATA.ohqs_version + " · Trade Pack: " + trade.pack_id,
+            "Storm Event: " + eventTypeEl.value + (eventDateEl.value ? " (" + eventDateEl.value + ")" : ""),
+            "Documentation Ref: " + (claimRefEl.value.trim() || "(Enter claim / file ref)"),
+            "Temporary Mitigation Notes: " + (mitigationEl.value.trim() || "(None entered)"),
+            "Written Bid Return Window: " + (bidWindowEl.value.trim() || "(Enter return window)"),
+            "",
+            "LOGGED STORM DAMAGE ITEMS (" + tradeItems.length + "):",
+            ...tradeItems.map((it, i) => (i + 1) + ". [" + it.priority + (it.location ? " | " + it.location : "") + "] " + it.observation),
+            "",
+            "OHQS BASELINE PHYSICAL SCOPE CHECKLIST (" + trade.scope_items.length + "):",
+            ...trade.scope_items.slice(0, 8).map((s) => "- " + s),
+            "",
+            "STANDARD EXCLUSIONS TO CALL OUT EXPLICITLY:",
+            ...(trade.exclusions.length ? trade.exclusions.map((e) => "- " + e) : ["- List any exclusions explicitly in writing"]),
+            "",
+            "GROUND-LEVEL SAFE PHOTO PROMPTS (OHQS §3.5):",
+            ...(trade.photo_asks.length ? trade.photo_asks.slice(0, 4).map((p) => "- " + p) : ["- Capture safe ground-level wide-angle photos only."]),
+            "",
+            "LOCAL MUNICIPAL PERMIT CALLOUT:",
+            o
+              ? o.city + ", " + o.state + " — " + o.local_building_department + " (" + o.ordinance_or_packet + ")"
+              : "Confirm applicable local building department permit rules in writing.",
+            "",
+            "CONTRACTOR RESPONSE REQUIREMENTS (ZERO INVENTED ESTIMATES):",
+            "- Bidder Slot: [ ] Bidder A   [ ] Bidder B   [ ] Bidder C",
+            "- Quote itemized physical restoration scope, material specs, permit filing responsibility, and estimated calendar days in writing."
+          ];
+          return lines.join("\n");
+        }
+
+        function renderPackets() {
+          packetListEl.textContent = "";
+          const groups = groupByTrade();
+          if (groups.length === 0) {
+            const p = document.createElement("p");
+            p.className = "sub";
+            p.style.margin = "0";
+            p.textContent = "Log at least one storm damage item above to generate trade-grouped anonymous 3-bid RFP packets.";
+            packetListEl.appendChild(p);
+            return;
+          }
+
+          for (const [packId, tradeItems] of groups) {
+            const trade = getTradeById(packId);
+            const card = document.createElement("article");
+            card.className = "packet-card";
+
+            const head = document.createElement("div");
+            head.className = "item-head";
+
+            const title = document.createElement("strong");
+            title.textContent = formatPackLabel(trade) + " — " + tradeItems.length + " Item(s) · 3 Anonymous Bidder Slots";
+            head.appendChild(title);
+
+            const packetText = buildTradePacketText(packId, tradeItems);
+            const copyBtn = document.createElement("button");
+            copyBtn.type = "button";
+            copyBtn.className = "small no-print";
+            copyBtn.textContent = "Copy Trade RFP";
+            copyBtn.addEventListener("click", () => {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(packetText).then(() => {
+                  copyBtn.textContent = "Copied";
+                  setTimeout(() => { copyBtn.textContent = "Copy Trade RFP"; }, 1400);
+                });
+              }
+            });
+            head.appendChild(copyBtn);
+            card.appendChild(head);
+
+            const pre = document.createElement("pre");
+            pre.className = "rfp-pre";
+            pre.textContent = packetText;
+            card.appendChild(pre);
+
+            packetListEl.appendChild(card);
+          }
+        }
+
+        function renderOverlay() {
+          overlayPanelEl.textContent = "";
+          const o = getOverlay();
+          if (!o) {
+            const p = document.createElement("p");
+            p.style.margin = "0";
+            p.textContent =
+              "No municipal overlay selected. Select any of the 75 published city overlays above to inspect local building-department rules, verbatim public-record quotes, and SHA-256 capture digests.";
+            overlayPanelEl.appendChild(p);
+            const disc = document.createElement("div");
+            disc.className = "notice";
+            disc.textContent = DATA.default_disclaimer;
+            overlayPanelEl.appendChild(disc);
+            return;
+          }
+
+          const head = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = o.city + ", " + o.state + " — " + o.local_building_department;
+          head.appendChild(strong);
+          const meta = document.createElement("div");
+          meta.style.color = "var(--muted)";
+          meta.style.fontSize = "0.82rem";
+          meta.textContent = "Overlay ID: " + o.overlay_id + " · Ordinance/Packet: " + o.ordinance_or_packet + " · Checked: " + o.checked_on;
+          head.appendChild(meta);
+          overlayPanelEl.appendChild(head);
+
+          if (o.permit_required_summary_en) {
+            const sum = document.createElement("p");
+            sum.style.margin = "0";
+            sum.textContent = o.permit_required_summary_en;
+            overlayPanelEl.appendChild(sum);
+          }
+
+          if (o.verbatim_quotes.length > 0) {
+            const h = document.createElement("strong");
+            h.textContent = "Verbatim Public-Record Quotes:";
+            overlayPanelEl.appendChild(h);
+            for (const q of o.verbatim_quotes) {
+              const bq = document.createElement("blockquote");
+              bq.className = "quote-block";
+              bq.textContent = typeof q === "string" ? q : (q.quote || JSON.stringify(q));
+              overlayPanelEl.appendChild(bq);
+            }
+          }
+
+          if (o.source_urls.length > 0) {
+            const h = document.createElement("strong");
+            h.textContent = "Official Municipal Sources:";
+            overlayPanelEl.appendChild(h);
+            const ul = document.createElement("ul");
+            ul.style.margin = "0";
+            for (const url of o.source_urls) {
+              const li = document.createElement("li");
+              const a = document.createElement("a");
+              a.href = url;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.textContent = url;
+              li.appendChild(a);
+              ul.appendChild(li);
+            }
+            overlayPanelEl.appendChild(ul);
+          }
+
+          const digests = Object.entries(o.capture_sha256s || {});
+          if (digests.length > 0) {
+            const dh = document.createElement("strong");
+            dh.textContent = "Primary Capture SHA-256 Digests:";
+            overlayPanelEl.appendChild(dh);
+            const dul = document.createElement("ul");
+            dul.style.margin = "0";
+            for (const [srcId, digest] of digests) {
+              const li = document.createElement("li");
+              li.className = "mono";
+              li.textContent = srcId + ": " + digest;
+              dul.appendChild(li);
+            }
+            overlayPanelEl.appendChild(dul);
+          }
+
+          const disc = document.createElement("div");
+          disc.className = "notice";
+          disc.textContent = o.public_disclaimer;
+          overlayPanelEl.appendChild(disc);
+        }
+
+        function updateStats() {
+          statItemsEl.textContent = String(items.length);
+          statPacketsEl.textContent = String(groupByTrade().length);
+          const doneDocs = DOC_CHECKS.filter((c) => c.done).length;
+          statDocsEl.textContent = doneDocs + " / " + DOC_CHECKS.length;
+          const o = getOverlay();
+          statOverlayEl.textContent = o ? o.city + ", " + o.state : "Nationwide";
+        }
+
+        function buildPayload() {
+          const o = getOverlay();
+          const groups = groupByTrade();
+          return {
+            schema: "ohqs-storm-claim-scope.v1",
+            ohqs_version: DATA.ohqs_version,
+            generated_offline: true,
+            prices_included: false,
+            event: {
+              type: eventTypeEl.value,
+              date: eventDateEl.value,
+              claim_reference: claimRefEl.value.trim(),
+              mitigation_notes: mitigationEl.value.trim(),
+              bid_return_window: bidWindowEl.value.trim()
+            },
+            documentation_checklist: DOC_CHECKS,
+            damage_items: items,
+            trade_rfp_packets: groups.map(([packId, tradeItems]) => ({
+              pack_id: packId,
+              bidder_slots: ["Bidder A", "Bidder B", "Bidder C"],
+              item_ids: tradeItems.map((x) => x.id),
+              rfp_text: buildTradePacketText(packId, tradeItems)
+            })),
+            municipal_overlay: o
+              ? {
+                  overlay_id: o.overlay_id,
+                  city: o.city,
+                  state: o.state,
+                  local_building_department: o.local_building_department,
+                  ordinance_or_packet: o.ordinance_or_packet,
+                  checked_on: o.checked_on,
+                  source_urls: o.source_urls,
+                  capture_sha256s: o.capture_sha256s,
+                  public_disclaimer: o.public_disclaimer
+                }
+              : null
+          };
+        }
+
+        function toMarkdown(p) {
+          const lines = [
+            "# Post-Storm & Insurance-Claim Damage Scope Packet",
+            "",
+            "- **OHQS Standard:** v" + p.ohqs_version,
+            "- **Storm Event:** " + p.event.type + (p.event.date ? " (" + p.event.date + ")" : ""),
+            "- **Documentation Reference:** " + (p.event.claim_reference || "(not entered)"),
+            "- **Temporary Mitigation:** " + (p.event.mitigation_notes || "(not entered)"),
+            "- **Safety Notice:** Ground-level safe-distance photo/video documentation only; keep electrical panel doors closed and stay out of standing water near outlets or appliances.",
+            "- **Pricing Boundary:** Physical observations and scope sheets only (zero invented dollar estimates).",
+            "",
+            "## Documentation Checklist"
+          ];
+          for (const c of p.documentation_checklist) {
+            lines.push("- [" + (c.done ? "x" : " ") + "] " + c.label);
+          }
+          lines.push("");
+          for (const pkt of p.trade_rfp_packets) {
+            lines.push("## Trade RFP Packet — `" + pkt.pack_id + "`", "", "```text", pkt.rfp_text, "```", "");
+          }
+          if (p.municipal_overlay) {
+            const o = p.municipal_overlay;
+            lines.push("## Local Municipal Permit Reference");
+            lines.push("- **Jurisdiction:** " + o.city + ", " + o.state + " (" + o.local_building_department + ")");
+            lines.push("- **Disclaimer:** " + o.public_disclaimer);
+          }
+          return lines.join("\n") + "\n";
+        }
+
+        function csvCell(val) {
+          return '"' + String(val == null ? "" : val).replace(/"/g, '""') + '"';
+        }
+
+        function toCsv(p) {
+          const rows = [["item_id", "system", "pack_id", "priority", "location", "observation"]];
+          for (const it of p.damage_items) {
+            rows.push([it.id, it.system, it.packId, it.priority, it.location, it.observation]);
+          }
+          return rows.map((r) => r.map(csvCell).join(",")).join("\n") + "\n";
+        }
+
+        function downloadFile(filename, content, mime) {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+
+        catSelect.addEventListener("change", () => {
+          const matched = STORM_SYSTEMS.find((s) => s.label.replace(/&amp;/g, "&") === catSelect.value);
+          if (matched) tradeSelect.value = matched.defaultPack;
+        });
+
+        overlaySelect.addEventListener("change", () => {
+          selectedOverlayId = overlaySelect.value;
+          renderOverlay();
+          renderPackets();
+          updateStats();
+        });
+
+        for (const el of [eventTypeEl, eventDateEl, claimRefEl, mitigationEl, bidWindowEl]) {
+          el.addEventListener("input", renderPackets);
+        }
+
+        document.getElementById("add-damage-btn").addEventListener("click", () => {
+          const obs = obsInput.value.trim();
+          if (!obs) return;
+          addDamageItem({
+            system: catSelect.value,
+            packId: tradeSelect.value,
+            location: locInput.value.trim(),
+            priority: prioSelect.value,
+            observation: obs
+          });
+          locInput.value = "";
+          obsInput.value = "";
+        });
+
+        document.getElementById("print-btn").addEventListener("click", () => window.print());
+        document.getElementById("export-md-btn").addEventListener("click", () => {
+          downloadFile("ohqs-storm-claim-scope.md", toMarkdown(buildPayload()), "text/markdown;charset=utf-8");
+        });
+        document.getElementById("export-csv-btn").addEventListener("click", () => {
+          downloadFile("ohqs-storm-damage-log.csv", toCsv(buildPayload()), "text/csv;charset=utf-8");
+        });
+        document.getElementById("export-json-btn").addEventListener("click", () => {
+          downloadFile("ohqs-storm-claim-scope.json", JSON.stringify(buildPayload(), null, 2) + "\n", "application/json;charset=utf-8");
+        });
+
+        populateControls();
+        renderDocChecklist();
+        addDamageItem(QUICK_PRESETS[0]);
+        addDamageItem(QUICK_PRESETS[5]);
+        renderOverlay();
+      })();
+    </script>
+  </body>
+</html>
