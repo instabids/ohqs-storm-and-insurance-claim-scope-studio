@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bundle P0-hardened OHQS v1.11.1 (59 forms, 57 5-module packs, 75 overlays) into zero-fetch site/storm-data.js."""
+"""Bundle P0-hardened OHQS v1.11.2 (59 forms, 57 5-module packs, 75 overlays) into zero-fetch site/storm-data.js."""
 
 from __future__ import annotations
 
@@ -106,7 +106,7 @@ def main() -> None:
         )
 
     payload = {
-        "ohqs_version": "1.11.1",
+        "ohqs_version": "1.11.2",
         "counts": {
             "trades": len(trades),
             "five_module_packs": len(packs_raw),
@@ -121,7 +121,7 @@ def main() -> None:
 
     OUT_JS.parent.mkdir(parents=True, exist_ok=True)
     OUT_JS.write_text(
-        "// Auto-generated from OHQS v1.11.1 (CC BY 4.0) by scripts/sync_storm_data.py.\n"
+        "// Auto-generated from OHQS v1.11.2 (CC BY 4.0) by scripts/sync_storm_data.py.\n"
         "window.OHQS_STORM_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n",
         encoding="utf-8",
     )

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate ohqs-storm-and-insurance-claim-scope-studio bundled OHQS v1.11.1 data, §3.5 safety, DOM safety, and link hygiene."""
+"""Validate ohqs-storm-and-insurance-claim-scope-studio bundled OHQS v1.11.2 data, §3.5 safety, DOM safety, and link hygiene."""
 
 from __future__ import annotations
 
@@ -29,10 +29,19 @@ REQUIRED_LINKS = [
     "https://instabids.ai",
 ]
 UNSAFE_SAFETY_PAT = re.compile(
-    r"open\s+(?:only\s+)?the\s+(?:hinged\s+)?(?:outer\s+)?(?:hinged\s+)?(?:panel|breaker|door)"
-    r"|open\s+the\s+panel|open\s+the\s+breaker|inside\s+the\s+breaker|remove\s+the\s+panel\s+cover"
-    r"|abra\s+(?:solo\s+)?la\s+puerta|abrir\s+el\s+panel|dentro\s+del\s+panel"
-    r"|walk\s+slowly\s+from\s+the\s+leak\s+origin\s+through\s+every\s+wet\s+room",
+    r"(?<!never\s)(?<!not\s)(?<!don't\s)(?:open\s+(?:only\s+)?the\s+(?:hinged\s+)?(?:outer\s+)?(?:hinged\s+)?(?:panel|breaker|door)|open\s+the\s+panel|open\s+the\s+breaker|remove\s+the\s+panel\s+cover)"
+    r"|inside\s+the\s+breaker"
+    r"|(?<!nunca\s)(?<!no\s)(?<!sin\s)(?:abra\s+(?:solo\s+)?la\s+puerta|abrir\s+(?:la\s+puerta\s+del\s+|el\s+)?panel)"
+    r"|dentro\s+del\s+panel"
+    r"|walk\s+slowly\s+from\s+the\s+leak\s+origin\s+through\s+every\s+wet\s+room"
+    r"|recorra\s+lentamente\s+desde\s+el\s+origen\s+de\s+la\s+fuga\s+por\s+cada\s+habitaci"
+    r"|with\s+outer\s+door\s+open|con\s+la\s+puerta\s+abatible\s+abierta"
+    r"|read\s+the\s+(?:rating|number)\s+(?:stamped|printed)\s+on\s+the\s+main\s+(?:breaker|shutoff)"
+    r"|lea\s+el\s+(?:valor|número)\s+(?:grabado|impreso)\s+en\s+(?:la\s+palanca\s+del|el)\s+interruptor\s+principal"
+    r"|count\s+breaker\s+handles\s+visible\s+inside\s+the\s+outer\s+door"
+    r"|cuente\s+los\s+interruptores\s+visibles\s+dentro\s+de\s+la\s+puerta\s+exterior"
+    r"|printed\s+on\s+top\s+switch|if\s+visible\s+on\s+handle|if\s+printed\s+on\s+main\s+breaker"
+    r"|brand\s+on\s+the\s+panel\s+door\s+label",
     re.I,
 )
 
