@@ -1,6 +1,6 @@
 {
   "projectTitle": "OHQS Post-Storm & Insurance-Claim Damage Scope & Documentation Studio",
-  "description": "Zero-dependency, zero-cookie, zero-fetch client-side Post-Storm & Insurance-Claim Damage Scope & Documentation Studio powered by OHQS v1.14.0 (83 published trade packs, 81 live 5-module packs, 77 municipal overlays across 45 U.S. states + DC / 63 cities).",
+  "description": "Zero-dependency, zero-cookie, zero-fetch client-side Post-Storm & Insurance-Claim Damage Scope & Documentation Studio powered by OHQS v1.15.0 (87 published trade packs, 85 live 5-module packs, 77 municipal overlays across 45 U.S. states + DC / 63 cities).",
   "folders": ["site", "scripts", "tests"],
   "rules": [
     "Strictly follows OHQS STANDARD.md §3.5 physical safety rules: ground-level safe-distance photo/video documentation only — never climb roofs, never approach downed lines, keep electrical panel doors closed without removing covers, and never step into standing water near outlets or appliances.",
